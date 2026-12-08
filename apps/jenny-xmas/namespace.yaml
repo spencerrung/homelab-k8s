@@ -1,0 +1,8 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jenny-xmas
+  annotations:
+    # Deleting the namespace would cascade to the protected claim.
+    kustomize.toolkit.fluxcd.io/prune: disabled

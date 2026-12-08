@@ -19,7 +19,7 @@ not of the break-glass credentials.
 | Data | Mechanism | Destination | Schedule / retention |
 |---|---|---|---|
 | Vault (all secrets) | raft snapshot CronJob (`infrastructure/base/vault/snapshot-cronjob.yaml`) | `b2://alucard-vault-snapshots/` | 01:30 UTC nightly / 30 days (B2 lifecycle) |
-| matrix, atproto, gitea, authentik, home-assistant, ai, homarr, newhope namespaces incl. PVCs | Velero `nightly-stateful` (kopia file-level) | `b2://alucard-velero/` | 02:00 UTC nightly / 14 days |
+| matrix, atproto, gitea, authentik, home-assistant, ai, homarr, newhope, jenny-xmas namespaces incl. PVCs | Velero `nightly-stateful` (kopia file-level) | `b2://alucard-velero/` | 02:00 UTC nightly / 14 days |
 | whole cluster (minus kube-system, flux-system, velero, media) | Velero `weekly-full` | `b2://alucard-velero/` | Sun 03:00 UTC / 60 days |
 | everything else (manifests) | git | GitHub `spencerrung/homelab-k8s` | — |
 
@@ -30,6 +30,13 @@ Consistency notes:
 - atproto PDS: sqlite is copied live at 02:00 (image has no sqlite3 for a
   `.backup` hook). WAL sqlite copies are normally recoverable; blobs are
   plain files. Low traffic window mitigates.
+- jenny-xmas: a Velero pre-hook creates `/data/velero-state.sqlite` with
+  SQLite’s online backup API and verifies its integrity before Kopia copies
+  the volume. To restore, keep the application stopped, preserve the restored
+  `state.sqlite` and its journal, WAL, or SHM sidecar files in a separate
+  directory, then copy `velero-state.sqlite` to `/data/state.sqlite`. Run
+  `PRAGMA integrity_check` on that file, verify it is writable by UID 10001,
+  and start the application after the check returns `ok`.
 - Matrix signing key also lives in Vault at `secret/matrix/signing-key`
   (belt and braces - it's the federation identity).
 
