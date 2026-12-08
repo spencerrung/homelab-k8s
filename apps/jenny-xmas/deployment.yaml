@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: docker.io/spencerrung/jenny-xmas:sha-53576ecfce94@sha256:fba83abb776313cb752422db8fe59bf431f711b557f22dea8af89052e27d9b30
+          image: docker.io/spencerrung/jenny-xmas:sha-40c5374588d4@sha256:d7f5c0bf5fc5590682c44a01630cbec77f43791ad57f01cbdec45ee2afcb0586
           ports:
             - name: http
               containerPort: 8080
@@ -57,7 +57,7 @@ spec:
               memory: 128Mi
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /livez
               port: http
             periodSeconds: 30
             timeoutSeconds: 5
