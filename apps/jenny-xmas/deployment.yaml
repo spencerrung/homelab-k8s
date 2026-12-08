@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: docker.io/spencerrung/jenny-xmas:sha-debb01f034e1@sha256:f43447324574d45e6d46d6df7adeba87b78802b424e895c4c4ff8f71fa1d2831
+          image: docker.io/spencerrung/jenny-xmas:sha-03aa314c6a4a@sha256:30380342a23b2e808c9eef17386006387edef3e8ddb22164c035ef2b95fc09bc
           ports:
             - name: http
               containerPort: 8080
